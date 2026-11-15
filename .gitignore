@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+
+# --- not part of the template ---
+# downloaded third-party images (not ours to publish)
+public/1*.webp
+public/sddefault.webp
+# original source images (site uses the processed copies in public/ornaments and public/photos)
+public/Gemini_Generated_Image_*.jpg
+public/pre/
+public/ornaments/Screenshot*.png
+public/ornaments/close.webp
+public/ornaments/frame.webp
+public/ornaments/time.webp
+public/ornaments/_meta.json
