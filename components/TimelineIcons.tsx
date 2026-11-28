@@ -14,6 +14,20 @@ const Svg = ({ children }: { children: React.ReactNode }) => (
   </svg>
 );
 
+/** Church with a cross, arched door and bell window. */
+export const ChurchIcon = () => (
+  <Svg>
+    <path d="M32 4 V14 M28 8 H36" />
+    <path d="M24 30 L32 16 L40 30" />
+    <path d="M26 58 V27 M38 58 V27" />
+    <path d="M8 58 V38 L26 30 M56 58 V38 L38 30" />
+    <path d="M4 58 H60" />
+    <path d="M28 58 V48 A4 4 0 0 1 36 48 V58" />
+    <circle cx="32" cy="36" r="3" />
+    <path d="M14 46 V42 A2 2 0 0 1 18 42 V46 Z M46 46 V42 A2 2 0 0 1 50 42 V46 Z" />
+  </Svg>
+);
+
 /** Couple walking in under a floral arch. */
 export const EntranceIcon = () => (
   <Svg>
@@ -99,6 +113,7 @@ export const GoingAwayIcon = () => (
 );
 
 export const TIMELINE_ICONS = {
+  church: ChurchIcon,
   entrance: EntranceIcon,
   poruwa: PoruwaIcon,
   buffet: BuffetIcon,

@@ -145,7 +145,7 @@ export default function Invitation({ guest }: { guest?: string }) {
         {/* Couple */}
         <section className="section" id="couple">
           <SectionTitle eyebrow="Bride & Groom" title="The Couple" />
-          <p className="lead reveal">With the blessings of our parents, we joyfully invite you to celebrate our marriage.</p>
+          <p className="lead reveal">{inv.blessing}</p>
           <div className="people">
             {[inv.bride, inv.groom].map((p, i) => (
               <div key={p.full} className="person-slot">
@@ -181,14 +181,16 @@ export default function Invitation({ guest }: { guest?: string }) {
                     <br />
                     <span>{p.parents}</span>
                   </p>
-                  <a className="ig" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <rect x="3" y="3" width="18" height="18" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.5" cy="6.5" r="1" />
-                    </svg>
-                    {p.instagram}
-                  </a>
+                  {p.instagram && (
+                    <a className="ig" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" />
+                      </svg>
+                      {p.instagram}
+                    </a>
+                  )}
                 </article>
               </div>
             ))}
@@ -224,20 +226,22 @@ export default function Invitation({ guest }: { guest?: string }) {
         <WeddingTimeline />
 
         {/* Story */}
-        <section className="section story-sec" id="story">
-          <Orn name="branch" className="story-branch" sizes="220px" />
-          <Butterfly ivory className="b-story" />
-          <SectionTitle eyebrow="Our Journey" title="Love Story" />
-          <ol className="timeline">
-            {inv.story.map((s) => (
-              <li className="reveal" key={s.year}>
-                <span className="yr">{s.year}</span>
-                <h5>{s.title}</h5>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {inv.story.length > 0 && (
+          <section className="section story-sec" id="story">
+            <Orn name="branch" className="story-branch" sizes="220px" />
+            <Butterfly ivory className="b-story" />
+            <SectionTitle eyebrow="Our Journey" title="Love Story" />
+            <ol className="timeline">
+              {inv.story.map((s) => (
+                <li className="reveal" key={s.year + s.title}>
+                  <span className="yr">{s.year}</span>
+                  <h5>{s.title}</h5>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <RibbonDivider />
 
@@ -252,6 +256,14 @@ export default function Invitation({ guest }: { guest?: string }) {
           <Orn name="floralBlue" className="corner bl" sizes="220px" />
           <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
           <RsvpForm defaultName={guest} couple={couple} whatsapp={inv.whatsapp} />
+          <p className="rsvp-contacts reveal">
+            {inv.rsvpContacts.map((r, i) => (
+              <span key={r.phone}>
+                {i > 0 && <span className="sep"> | </span>}
+                {r.name} : <a href={`tel:${r.phone.replace(/\D/g, "")}`}>{r.phone}</a>
+              </span>
+            ))}
+          </p>
         </section>
 
         {/* Wishes */}
