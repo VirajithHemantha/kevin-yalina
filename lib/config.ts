@@ -23,7 +23,7 @@ export const invitation = {
     relation: "Beloved son of",
     instagram: "",
     photo: "/photos/groom-kevin.webp",
-    photoPosition: "32% 35%",
+    photoPosition: "50% 30%",
   },
   // used as the link-preview image when the invitation is shared
   heroPhoto: "/photos/pre-1.webp",

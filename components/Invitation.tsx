@@ -120,6 +120,11 @@ export default function Invitation({ guest }: { guest?: string }) {
 
         {/* Countdown */}
         <section className="section countdown-sec">
+          {guest && (
+            <p className="lead invite-line reveal">
+              We cordially invite <span className="invite-name">{guest}</span> to celebrate our special day with us.
+            </p>
+          )}
           <p className="eyebrow reveal">Counting down to forever</p>
           <p className="date reveal">{inv.dateLabel}</p>
           <Countdown target={inv.weddingDate} />
