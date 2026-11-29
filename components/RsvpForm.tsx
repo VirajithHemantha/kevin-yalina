@@ -1,17 +1,29 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { saveToSheet } from "@/lib/sheet";
 
-type Props = { defaultName?: string; couple: string; whatsapp: string };
+type Props = { defaultName?: string; notify: (m: string) => void };
 
-export default function RsvpForm({ defaultName, couple, whatsapp }: Props) {
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+export default function RsvpForm({ defaultName, notify }: Props) {
+  const [sending, setSending] = useState(false);
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const text =
-      `RSVP — ${couple}\n\nName: ${f.get("name")}\nAttendance: ${f.get("attend")}` +
-      `\nGuests: ${f.get("count")}\nWishes: ${f.get("msg") || "-"}`;
-    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    setSending(true);
+    const saved = await saveToSheet("rsvp", {
+      name: String(f.get("name")),
+      attend: String(f.get("attend")),
+      count: String(f.get("count")),
+      msg: String(f.get("msg") || ""),
+    });
+    setSending(false);
+    // leave the answers in the form so the guest can try again
+    if (!saved) return notify("Could not send. Please try again.");
+    form.reset();
+    notify("Thank you, your RSVP has been received!");
   };
 
   return (
@@ -39,8 +51,8 @@ export default function RsvpForm({ defaultName, couple, whatsapp }: Props) {
         Wishes
         <textarea name="msg" rows={3} placeholder="Write your wishes for the couple" />
       </label>
-      <button className="btn" type="submit">
-        Send RSVP via WhatsApp
+      <button className="btn" type="submit" disabled={sending}>
+        {sending ? "Sending…" : "Send RSVP"}
       </button>
     </form>
   );

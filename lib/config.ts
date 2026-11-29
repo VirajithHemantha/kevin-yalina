@@ -84,16 +84,18 @@ export const invitation = {
     { year: "12 December 2026", title: "Where Waiting Ends", text: "And now, the distance ends, the waiting is over, and two separate lives become one beautiful forever." },
   ] as { year: string; title: string; text: string }[],
 
-  // Pre-shoot photos in public/photos/pre-N.webp (made from public/pre). The 1st and 6th get the large tiles.
-  gallery: Array.from({ length: 9 }, (_, i) => `/photos/pre-${i + 1}.webp`),
+  // Pre-shoot photos in public/photos/pre-N.webp (made from public/pre). The 1st and 6th in this list get the large tiles.
+  gallery: [1, 2, 3, 4, 6].map((n) => `/photos/pre-${n}.webp`),
 
-  // Number that receives WhatsApp RSVPs (country code, no +). Sri Lanka = 94
-  whatsapp: "94767769322",
   // RSVP contacts shown under the form
   rsvpContacts: [
     { name: "Hadson", phone: "076-7769322" },
     { name: "Hansana", phone: "077-9473747" },
   ],
+
+  // Google Apps Script web app URL (ends in /exec) that saves RSVPs and wishes to the sheet.
+  // Setup: google-apps-script/Code.gs. Set to "" to turn saving off.
+  sheetUrl: "https://script.google.com/macros/s/AKfycbyLKi1OFV2AR6est_V0m-stRqlA_iyampsk5bzIMi-8u72UvejMaaBx9ru3dvnW0XA_FQ/exec" as string,
 
   // Put your song at public/music.mp3
   music: "/music.mp3",

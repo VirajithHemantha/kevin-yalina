@@ -102,7 +102,6 @@ export default function Invitation({ guest }: { guest?: string }) {
 
             <p className="dear">Dear,</p>
             <p className="guest">{guest ?? "Honoured Guest"}</p>
-            <p className="apology">We apologise if there is any misspelling of your name or title</p>
             <button className="btn open-btn" onClick={open}>
               Open Invitation
             </button>
@@ -260,7 +259,7 @@ export default function Invitation({ guest }: { guest?: string }) {
         <section className="section rsvp-sec" id="rsvp">
           <Orn name="floralBlue" className="corner bl" sizes="220px" />
           <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
-          <RsvpForm defaultName={guest} couple={couple} whatsapp={inv.whatsapp} />
+          <RsvpForm defaultName={guest} notify={notify} />
           <p className="rsvp-contacts reveal">
             {inv.rsvpContacts.map((r, i) => (
               <span key={r.phone}>
@@ -274,7 +273,7 @@ export default function Invitation({ guest }: { guest?: string }) {
         {/* Wishes */}
         <section className="section" id="wishes">
           <SectionTitle eyebrow="Guest Book" title="Wishes" />
-          <Wishes notify={notify} />
+          <Wishes notify={notify} defaultName={guest} />
         </section>
 
         {/* Closing */}
