@@ -25,8 +25,9 @@ export const invitation = {
     photo: "/photos/groom-kevin.webp",
     photoPosition: "50% 30%",
   },
-  // used as the link-preview image when the invitation is shared
-  heroPhoto: "/photos/pre-1.webp",
+  // link-preview image (1200×630) shown when the invitation is shared, and the address it is served from
+  heroPhoto: "/og.jpg",
+  siteUrl: "https://kevin-yalina-wedding.vercel.app",
 
   // ISO date with Sri Lanka time (+05:30) — drives the countdown and calendar
   weddingDate: "2026-12-12T10:15:00+05:30",
